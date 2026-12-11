@@ -16,8 +16,8 @@ PAGES = [
     "health-care-worker-visa",
     "global-talent",
     "high-potential-individual-visa",
-    "uk-sponsor-licence",
-    "visa-to-work-in-uk",  # if a slug ever 404s it's skipped and reported
+    "uk-visa-sponsorship-employers",
+    "youth-mobility",  # if a slug ever 404s it's skipped and reported
     "check-job-applicant-right-to-work",
     "prove-right-to-work",
     "indefinite-leave-to-remain",

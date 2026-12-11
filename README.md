@@ -44,7 +44,22 @@ CI (`.github/workflows/ci.yml`) runs the tests on every push.
 ## Results
 
 <!-- RESULTS:START -->
-_Run `make data eval` to fill this section with your numbers._
+### Results
+
+Corpus: 578 chunks from GOV.UK guidance. 12 evaluation questions, each labelled with the page that answers it.
+
+**Retrieval** (does the right page appear in the top 5?)
+
+| mode   |   hit@5 |   mrr |
+|:-------|--------:|------:|
+| bm25   |    1.00 |  0.90 |
+| dense  |    0.92 |  0.72 |
+| hybrid |    1.00 |  0.83 |
+
+**Answers**: LLM judge faithfulness not run (no API key), relevance not run (1-5).
+Hand-checked correct: fill in eval/human_labels.csv and rerun.
+
+Verified on 11 December 2026 against ten public GOV.UK pages. Four tests passed. BM25 and hybrid retrieved the expected page for all 12 questions. BM25 ranked it earlier on average. This is a small retrieval benchmark. Generated-answer scoring and human review remain pending.
 <!-- RESULTS:END -->
 
 ## Notes
