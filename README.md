@@ -1,51 +1,37 @@
-# RAG assistant you can evaluate
+# Retrieval Evaluation for a RAG Assistant
 
-A retrieval-augmented assistant over UK visa and right-to-work guidance from GOV.UK, built so that its quality is **measured**, not assumed: retrieval hit rate and MRR per retrieval method, an LLM judge for faithfulness, and a small hand-labelled set. It ships as a FastAPI service with a Dockerfile and CI, ready for Cloud Run.
+A small labelled comparison of BM25, embedding and hybrid retrieval over public GOV.UK guidance.
 
-## How it works
+## Key results
 
-1. **Corpus**: `scripts/fetch_corpus.py` pulls ten guidance pages from the public [GOV.UK Content API](https://content-api.publishing.service.gov.uk/) and turns them into Markdown.
-2. **Chunking**: sections are split on headings into ~900-character chunks with overlap, each keeping its heading.
-3. **Retrieval**: BM25 for exact terms (salary figures, visa names) plus `all-MiniLM-L6-v2` embeddings for meaning, merged with reciprocal rank fusion.
-4. **Answering**: Claude answers from the retrieved chunks only and cites them like `[graduate-visa#4]`. Without an API key it falls back to an extractive answer, so everything still runs.
-5. **Evaluation** (`make eval`):
-   - `eval/questions.jsonl`: 12 questions, each labelled with the page that answers it → hit@5 and MRR for BM25, dense and hybrid retrieval.
-   - LLM judge: faithfulness and relevance scores, 1–5.
-   - `eval/human_labels.csv`: created on the first run; mark each answer `yes`/`no` and run again for a hand-checked accuracy.
+<!-- KEY:START -->
+| Metric | Value |
+|---|---:|
+| Labelled questions | 12 |
+| BM25 hit@5 | 100.0% |
+| BM25 MRR | 0.896 |
+| Hybrid MRR | 0.833 |
+<!-- KEY:END -->
 
-## Run it
+![Mean reciprocal rank by retrieval method](results/retrieval.png)
 
-```bash
-python -m venv .venv && source .venv/bin/activate
-make setup
-make data                          # fetch GOV.UK pages
-export ANTHROPIC_API_KEY=...       # optional, for generated answers and the judge
-make eval                          # writes results/ and updates this README
-make serve                         # http://127.0.0.1:8000/docs
-make test
-```
+[![GitHub Actions](https://github.com/cyril-doss14/rag-assistant-eval/actions/workflows/ci.yml/badge.svg)](https://github.com/cyril-doss14/rag-assistant-eval/actions/workflows/ci.yml) ![Python 3.11](https://img.shields.io/badge/Python-3.11-3776AB) [![MIT licence](https://img.shields.io/badge/Licence-MIT-28704A)](LICENSE)
 
-Ask it something:
+## Problem
 
-```bash
-curl -X POST localhost:8000/ask -H 'content-type: application/json' \
-  -d '{"question":"How long is a Graduate visa after a master'"'"'s?"}'
-```
+Measure whether a retrieval system surfaces the source page needed to answer a question.
 
-## Deploy to Cloud Run
+## Data
 
-```bash
-gcloud run deploy rag-assistant --source . --region europe-west2 \
-  --set-env-vars ANTHROPIC_API_KEY=... --memory 2Gi --allow-unauthenticated
-```
+Public [GOV.UK guidance](https://www.gov.uk/) and a repository-owned labelled evaluation set.
 
-CI (`.github/workflows/ci.yml`) runs the tests on every push.
+## Approach
+
+Fetch guidance, split it into chunks, compare retrieval strategies and report hit rate and mean reciprocal rank. The app can answer extractively without an API key.
 
 ## Results
 
 <!-- RESULTS:START -->
-### Results
-
 Corpus: 578 chunks from GOV.UK guidance. 12 evaluation questions, each labelled with the page that answers it.
 
 **Retrieval** (does the right page appear in the top 5?)
@@ -62,6 +48,26 @@ Hand-checked correct: fill in eval/human_labels.csv and rerun.
 Verified on 11 December 2026 against ten public GOV.UK pages. Four tests passed. BM25 and hybrid retrieved the expected page for all 12 questions. BM25 ranked it earlier on average. This is a small retrieval benchmark. Generated-answer scoring and human review remain pending.
 <!-- RESULTS:END -->
 
-## Notes
+## What I'd do next
 
-The guidance changes often, so answers are only as current as the last `make data`. This is a portfolio project, not immigration advice.
+Expand the question set and independently review answer faithfulness and relevance.
+
+## How to run
+
+Generated-answer scoring requires an Anthropic key. Human grading is a separate step.
+
+```bash
+python3.11 -m venv .venv
+source .venv/bin/activate
+make setup
+make run
+make test
+```
+
+Metrics and charts go to `results/`. Runs update the results in this README.
+
+## What I learned
+
+- I separate finding the right source from generating the right answer.
+- I keep BM25 as a baseline for terminology-heavy questions.
+- I check source availability before treating a missed page as a retrieval failure.
