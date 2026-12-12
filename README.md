@@ -17,6 +17,12 @@ A small labelled comparison of BM25, embedding and hybrid retrieval over public 
 
 [![GitHub Actions](https://github.com/cyril-doss14/rag-assistant-eval/actions/workflows/ci.yml/badge.svg)](https://github.com/cyril-doss14/rag-assistant-eval/actions/workflows/ci.yml) ![Python 3.11](https://img.shields.io/badge/Python-3.11-3776AB) [![MIT licence](https://img.shields.io/badge/Licence-MIT-28704A)](LICENSE)
 
+### Demo preview
+
+![Gradio demo showing a retrieved GOV.UK passage and its source link](docs/demo.png)
+
+The [Space folder](space/) is ready to upload to a Gradio Space. To preview locally, install `space/requirements.txt`, then run `cd space && python app.py`. The first query builds the GOV.UK search index.
+
 ## Problem
 
 Measure whether a retrieval system surfaces the source page needed to answer a question.
