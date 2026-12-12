@@ -9,7 +9,7 @@ preload_from_hub:
   - sentence-transformers/all-MiniLM-L6-v2
 ---
 
-The first query fetches public GOV.UK guidance and builds a cached BM25 and MiniLM search index. Open the cited passages beneath each answer. For the authoritative guidance, follow the GOV.UK links.
+The app starts by fetching public GOV.UK guidance and builds a cached BM25 and MiniLM search index. Open the cited passages beneath each answer. For the authoritative guidance, follow the GOV.UK links.
 
 Set the optional Space secret `ANTHROPIC_API_KEY` to enable Claude synthesis. Set the variable `RAG_MODEL` to select a Claude model available to your account. The default is extractive when no key is configured.
 

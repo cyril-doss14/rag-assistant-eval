@@ -54,4 +54,8 @@ with gr.Blocks(title="Find UK work and visa guidance") as demo:
     question.submit(ask, question, [response, sources])
 
 if __name__ == "__main__":
+    try:
+        build_index()
+    except (OSError, RuntimeError, ValueError):
+        print("Initial GOV.UK indexing failed. The next query will retry.")
     demo.queue(default_concurrency_limit=1).launch()

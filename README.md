@@ -21,7 +21,7 @@ A small labelled comparison of BM25, embedding and hybrid retrieval over public 
 
 ![Gradio demo showing a retrieved GOV.UK passage and its source link](docs/demo.png)
 
-The [Space folder](space/) is ready to upload to a Gradio Space. To preview locally, install `space/requirements.txt`, then run `cd space && python app.py`. The first query builds the GOV.UK search index.
+The [Space folder](space/) is ready to upload to a Gradio Space. To preview locally, install `space/requirements.txt`, then run `cd space && python app.py`. The app builds the GOV.UK search index on startup and retries if indexing fails.
 
 ## Problem
 
