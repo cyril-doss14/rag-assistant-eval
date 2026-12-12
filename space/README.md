@@ -2,7 +2,7 @@
 title: UK Work and Visa Guidance
 sdk: gradio
 sdk_version: 5.49.1
-python_version: "3.11"
+python_version: "3.12"
 app_file: app.py
 license: mit
 preload_from_hub:

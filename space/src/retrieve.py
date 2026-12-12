@@ -30,7 +30,7 @@ class Retriever:
         if embed_model:
             from sentence_transformers import SentenceTransformer
 
-            self.model = SentenceTransformer(embed_model)
+            self.model = SentenceTransformer(embed_model, device="cpu")
             self.emb = self.model.encode([c.heading + ". " + c.text for c in chunks], normalize_embeddings=True)
 
     def search(self, query: str, k: int = 5, mode: str = "hybrid") -> list[Chunk]:
